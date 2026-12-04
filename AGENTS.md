@@ -37,6 +37,7 @@ Every fact lives in exactly one of these; the others link to it.
 - `com.example.security.{welcome,user,admin}` — one route each, by access class: any logged-in user, `ROLE_USER`, `ROLE_ADMIN`.
 - `src/main/resources/db/migration` — Flyway migrations, `V<nn>__<Name>.sql`.
 - `src/test/java` — Karibu tests mirroring the main packages, all on `AbstractAppTester`.
+- `Procfile`, `system.properties`, the `stage` task — what a Heroku buildpack reads, v-herd.app's included ([Shepherd's guide](https://mvysny.github.io/shepherd-traefik/user/prepare-your-repo.html)); `settings.gradle.kts` names the project, so the Procfile's path holds in any folder.
 
 ## Conventions
 
@@ -56,7 +57,8 @@ Every fact lives in exactly one of these; the others link to it.
 ./gradlew test                               # run all tests
 ./gradlew test --tests com.example.security.security.LoginServiceTest      # single test class
 ./gradlew test --tests com.example.security.security.LoginServiceTest.successfulLogin  # single test method
-./gradlew build -Pvaadin.productionMode      # production build (bundles frontend; produces build/distributions/<project dir name>.tar, app.tar in Docker)
+./gradlew build -Pvaadin.productionMode      # production build (bundles frontend; produces build/distributions/vaadin-simple-security-example.tar)
+./gradlew stage                              # what a Heroku buildpack runs: production, installed into build/install/vaadin-simple-security-example, which the Procfile starts
 ./gradlew vaadinClean                        # nuke node_modules / generated frontend if Vite/pnpm gets wedged
 design/verify_design_tripwires.sh            # the doc-layer checks alone
 ```

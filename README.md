@@ -11,7 +11,7 @@ screen and the routes it guards. Requires Java 21+.
 Please see the [Vaadin Boot](https://github.com/mvysny/vaadin-boot#preparing-environment) documentation
 on how you run, develop and package this Vaadin-Boot-based app.
 
-See a live demo at [v-herd.eu/vaadin-simple-security-example](https://v-herd.eu/vaadin-simple-security-example)
+See a live demo at [vaadin-simple-security-example.v-herd.app](https://vaadin-simple-security-example.v-herd.app/)
 
 # About the application
 
